@@ -66,10 +66,8 @@ function pickDecoyLine(decoy) {
 }
 
 function placeSprite(def) {
-  const { el, width, height } = renderDoodleArt(def.sprite, {
-    scale: def.scale || 1,
-    paletteOverride: def.paletteOverride,
-  });
+  const { el, width, height } = renderSprite(def.sprite, { scale: def.scale || 1 });
+  if (def.filter) el.style.filter = def.filter;
   const wrap = document.createElement('div');
   wrap.className = 'scene-sprite';
   wrap.style.left = `${def.x - width / 2}px`;
@@ -267,7 +265,7 @@ function showRoundResult(found) {
   els.resultTugboatWrap.innerHTML = '';
   els.resultParticles.innerHTML = '';
 
-  const { el, width, height } = renderDoodleArt('tugboat', { scale: 1.3 });
+  const { el, width, height } = renderSprite('tugboat', { scale: 1.3 });
   el.classList.add('result-tugboat');
   els.resultTugboatWrap.style.width = `${width}px`;
   els.resultTugboatWrap.style.height = `${height}px`;
