@@ -1,0 +1,9 @@
+# Tugboat preview config for Find The Hidden Stakeholder.
+# Plain static HTML/CSS/JS, no build step and no backend — nginx just
+# needs to serve the repo root, where index.html lives.
+services:
+  www:
+    image: tugboatqa/nginx:stable
+    default: true
+    http: true
+    docroot: .
