@@ -95,15 +95,22 @@ function generateDecoys(seed, count, target, minGap) {
   return decoys;
 }
 
-const round1Target = { x: 190, y: 340, sprite: 'stakeholder', foundRadius: 32, scale: 1, paletteOverride: { accent: 'markerRed' } };
-const round2Target = { x: 140, y: 420, sprite: 'stakeholder', foundRadius: 28, scale: 0.85, paletteOverride: { accent: 'markerBlue' } };
+const round1Target = { x: 190, y: 340, sprite: 'stakeholder', foundRadius: 32, scale: 1 };
+const round2Target = {
+  x: 140,
+  y: 420,
+  sprite: 'stakeholder',
+  foundRadius: 28,
+  scale: 0.85,
+  filter: 'hue-rotate(190deg) saturate(1.3)', // blends toward the dockworker-blue crowd
+};
 const round3Target = {
   x: 250,
   y: 260,
   sprite: 'stakeholder',
   foundRadius: 24,
   scale: 0.7,
-  paletteOverride: { accent: 'inkSoft', ink: 'inkSoft' },
+  filter: 'grayscale(0.75) brightness(0.8) contrast(0.9)', // muted, fog-camouflaged
   behindDecoy: true, // rendered before a crate placed at nearly the same spot, for partial visual occlusion
 };
 
